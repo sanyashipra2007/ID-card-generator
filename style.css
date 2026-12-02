@@ -1,0 +1,297 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(135deg, #111827, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 1450px;
+    margin: auto;
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.form-section,
+.preview-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.form-section {
+    width: 38%;
+}
+
+.preview-section {
+    flex: 1;
+    min-width: 0;
+}
+
+h2 {
+    color: #172554;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.id-card {
+    width: 280px;
+    min-height: 440px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    background: white;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 5px 18px #00000020;
+}
+
+.card-header {
+    background: #172554;
+    color: white;
+    padding: 20px 10px;
+}
+
+.card-header h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.card-header p {
+    font-size: 10px;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: white;
+    color: #172554;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.photo-box {
+    width: 105px;
+    height: 120px;
+    margin: 20px auto 12px;
+    border: 3px solid #2563eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.front > h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.designation {
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.details {
+    padding: 0 17px;
+    text-align: left;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.details p {
+    border-bottom: 1px solid #eee;
+    overflow-wrap: anywhere;
+}
+
+.card-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: #172554;
+    color: white;
+    padding: 12px 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.back-details {
+    padding: 15px 20px;
+    text-align: left;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.back-details p {
+    color: #172554;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.signature {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 24px 10px 15px;
+    font-size: 10px;
+}
+
+.signature div {
+    border-top: 1px solid #333;
+    padding-top: 7px;
+}
+
+.notice {
+    font-size: 10px;
+    margin-top: 15px;
+    color: #555;
+}
+
+.print-btn {
+    display: block;
+    max-width: 300px;
+    margin: 30px auto 0;
+    background: #16a34a;
+}
+
+.print-btn:hover {
+    background: #15803d;
+}
+
+@media (max-width: 1000px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .form-section,
+    .preview-section {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 15px;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 15mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    header,
+    .form-section,
+    .preview-section > h2,
+    .print-btn {
+        display: none !important;
+    }
+
+    .container {
+        display: block;
+        padding: 0;
+    }
+
+    .preview-section {
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .cards {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .id-card {
+        box-shadow: none;
+        border: 1px solid #333;
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
